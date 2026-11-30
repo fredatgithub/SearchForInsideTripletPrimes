@@ -1,0 +1,25 @@
+{
+  "packageGovernance": {
+    "totalDistinctPackages": 0,
+    "totalVersionDriftInstances": 0,
+    "targetFramework": "net10.0",
+    "packages": []
+  },
+  "projects": [
+    {
+      "name": "SearchForInsideTripletPrimes",
+      "path": "SearchForInsideTripletPrimes\\SearchForInsideTripletPrimes.csproj",
+      "isSdk": true,
+      "currentFrameworks": [
+        "net9.0"
+      ],
+      "targetFramework": "net10.0",
+      "dependencies": {
+        "packages": [],
+        "assemblies": [],
+        "projectReferences": [],
+        "frameworkReferences": []
+      }
+    }
+  ]
+}
