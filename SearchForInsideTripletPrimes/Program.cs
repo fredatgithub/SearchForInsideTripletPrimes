@@ -136,7 +136,8 @@ namespace SearchForInsideTripletPrimes
         ("13", 13, false),         // < 3 digits
         ("97", 97, false),         // < 3 digits
         ("100", 100, false),       // 100 is composite
-        ("101", 101, true),        // 3 digits, prime
+        ("101", 101, false),       // 3 digits (< 6 digits, single group)
+        ("997", 997, false),       // 3 digits (< 6 digits, single group)
         ("1373", 1373, false),     // 4 digits (not multiple of 3)
         ("13373", 13373, false),   // 5 digits (not multiple of 3)
         ("137373", 137373, true),  // 137, 373 both prime
@@ -203,7 +204,6 @@ namespace SearchForInsideTripletPrimes
         string[] lines = File.ReadAllLines(outFile);
         string[] expectedLines =
         [
-          "101 = 101",
           "137013 = 137, 13",
           "137373 = 137, 373",
           "101007013 = 101, 7, 13"

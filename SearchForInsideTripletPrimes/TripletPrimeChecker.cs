@@ -1,7 +1,7 @@
 namespace SearchForInsideTripletPrimes
 {
   /// <summary>
-  /// Checks whether a prime number's decimal representation consists exclusively of
+  /// Checks whether a prime number's decimal representation consists of at least two
   /// disjoint 3-digit groups that are each prime when leading zeros are ignored.
   /// </summary>
   public static class TripletPrimeChecker
@@ -33,13 +33,13 @@ namespace SearchForInsideTripletPrimes
     }
 
     /// <summary>
-    /// Returns <c>true</c> if <paramref name="asciiDigits"/> has at least 3 digits,
+    /// Returns <c>true</c> if <paramref name="asciiDigits"/> has at least 6 digits (at least 2 groups),
     /// has a length divisible by 3, has no leading zero on the whole number, and every
     /// disjoint 3-digit block evaluates to a prime number (ignoring leading zeros within each block).
     /// </summary>
     public static bool HasAllTripletGroupsPrime(ReadOnlySpan<byte> asciiDigits)
     {
-      if (asciiDigits.Length < 3 || asciiDigits.Length % 3 != 0)
+      if (asciiDigits.Length < 6 || asciiDigits.Length % 3 != 0)
       {
         return false;
       }
@@ -75,7 +75,7 @@ namespace SearchForInsideTripletPrimes
     /// </summary>
     public static bool HasAllTripletGroupsPrime(ReadOnlySpan<char> digits)
     {
-      if (digits.Length < 3 || digits.Length % 3 != 0)
+      if (digits.Length < 6 || digits.Length % 3 != 0)
       {
         return false;
       }
@@ -102,7 +102,7 @@ namespace SearchForInsideTripletPrimes
     /// </summary>
     public static bool HasAllTripletGroupsPrime(ulong number)
     {
-      if (number < 100)
+      if (number < 100_000)
       {
         return false;
       }
