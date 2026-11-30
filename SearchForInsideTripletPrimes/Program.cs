@@ -52,6 +52,16 @@ namespace SearchForInsideTripletPrimes
         },
         onWarning: warning => Console.Error.WriteLine($"[Avertissement] {warning}"));
 
+      if (result.TotalMatchesFound > 0)
+      {
+        Console.WriteLine();
+        Console.WriteLine($"=== Résultats ({result.TotalMatchesFound:N0}) ===");
+        foreach (string line in File.ReadLines(result.OutputFilePath))
+        {
+          Console.WriteLine(line);
+        }
+      }
+
       Console.WriteLine();
       Console.WriteLine("=== Résumé ===");
       Console.WriteLine($"Fichiers JSON traités : {result.FilesProcessed:N0} / {result.TotalFiles:N0}");
@@ -64,16 +74,6 @@ namespace SearchForInsideTripletPrimes
       Console.WriteLine($"Nombres correspondants: {result.TotalMatchesFound:N0}");
       Console.WriteLine($"Durée totale          : {result.Elapsed:hh\\:mm\\:ss\\.fff}");
       Console.WriteLine($"Résultats enregistrés : {result.OutputFilePath}");
-
-      if (result.SampleMatches.Count > 0)
-      {
-        Console.WriteLine();
-        Console.WriteLine($"Aperçu des {result.SampleMatches.Count} premiers résultats :");
-        foreach (string match in result.SampleMatches)
-        {
-          Console.WriteLine($"  {match} -> {TripletPrimeChecker.FormatGroups(match)}");
-        }
-      }
 
       PauseIfInteractive(noPause);
       return result.FilesFailed > 0 ? 2 : 0;
@@ -201,7 +201,13 @@ namespace SearchForInsideTripletPrimes
         ScanResult scan = PrimeArchiveScanner.ScanDirectory(new ScanOptions(tempDir, outFile, BatchSize: 2));
 
         string[] lines = File.ReadAllLines(outFile);
-        string[] expectedLines = ["101", "137013", "137373", "101007013"];
+        string[] expectedLines =
+        [
+          "101 = 101",
+          "137013 = 137, 13",
+          "137373 = 137, 373",
+          "101007013 = 101, 7, 13"
+        ];
 
         if (scan.TotalFiles != 3 || scan.FilesProcessed != 3 || scan.FilesFailed != 0)
         {

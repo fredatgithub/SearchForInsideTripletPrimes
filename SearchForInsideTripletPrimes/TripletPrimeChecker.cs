@@ -123,25 +123,33 @@ namespace SearchForInsideTripletPrimes
     }
 
     /// <summary>
-    /// Formats a matching number's disjoint 3-digit groups for human-readable console output.
+    /// Formats a matching number and its disjoint 3-digit prime groups as
+    /// <c>{prime} = {g1}, {g2}, ...</c> with leading zeros stripped from each group.
     /// </summary>
-    public static string FormatGroups(string numberText)
+    public static string FormatMatchLine(string numberText)
     {
       if (numberText.Length < 3 || numberText.Length % 3 != 0)
       {
         return numberText;
       }
 
-      int groupCount = numberText.Length / 3;
-      var groups = new string[groupCount];
-      for (int i = 0; i < groupCount; i++)
+      var sb = new System.Text.StringBuilder(numberText.Length + 3 + (numberText.Length / 3) * 5);
+      sb.Append(numberText);
+      sb.Append(" = ");
+
+      ReadOnlySpan<char> span = numberText.AsSpan();
+      for (int i = 0; i < span.Length; i += 3)
       {
-        string raw = numberText.Substring(i * 3, 3);
-        int value = int.Parse(raw);
-        groups[i] = raw[0] == '0' ? $"{raw} ({value})" : raw;
+        if (i > 0)
+        {
+          sb.Append(", ");
+        }
+
+        int value = ((span[i] - '0') * 100) + ((span[i + 1] - '0') * 10) + (span[i + 2] - '0');
+        sb.Append(value);
       }
 
-      return string.Join(" | ", groups);
+      return sb.ToString();
     }
   }
 }

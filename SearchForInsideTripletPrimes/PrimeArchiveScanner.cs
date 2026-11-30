@@ -12,7 +12,6 @@ namespace SearchForInsideTripletPrimes
     string InputDirectory,
     string OutputFilePath,
     int BatchSize = 64,
-    int MaxSamples = 20,
     int? MaxDegreeOfParallelism = null);
 
   /// <summary>
@@ -25,8 +24,7 @@ namespace SearchForInsideTripletPrimes
     long TotalPrimesChecked,
     long TotalMatchesFound,
     TimeSpan Elapsed,
-    string OutputFilePath,
-    IReadOnlyList<string> SampleMatches);
+    string OutputFilePath);
 
   /// <summary>
   /// Progress snapshot emitted after each batch of JSON files is processed.
@@ -79,7 +77,6 @@ namespace SearchForInsideTripletPrimes
         maxArraysPerBucket: Math.Max(4, degreeOfParallelism * 2));
 
       var seenMatches = new HashSet<string>(StringComparer.Ordinal);
-      var sampleMatches = new List<string>(options.MaxSamples);
 
       int filesProcessed = 0;
       int filesFailed = 0;
@@ -128,13 +125,9 @@ namespace SearchForInsideTripletPrimes
                 continue;
               }
 
-              writer.WriteLine(match);
+              string formattedLine = TripletPrimeChecker.FormatMatchLine(match);
+              writer.WriteLine(formattedLine);
               totalMatchesFound++;
-
-              if (sampleMatches.Count < options.MaxSamples)
-              {
-                sampleMatches.Add(match);
-              }
             }
           }
 
@@ -156,8 +149,7 @@ namespace SearchForInsideTripletPrimes
         TotalPrimesChecked: totalPrimesChecked,
         TotalMatchesFound: totalMatchesFound,
         Elapsed: stopwatch.Elapsed,
-        OutputFilePath: Path.GetFullPath(options.OutputFilePath),
-        SampleMatches: sampleMatches);
+        OutputFilePath: Path.GetFullPath(options.OutputFilePath));
     }
 
     /// <summary>
