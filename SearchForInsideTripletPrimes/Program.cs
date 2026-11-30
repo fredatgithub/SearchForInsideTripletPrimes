@@ -5,7 +5,7 @@ namespace SearchForInsideTripletPrimes
   internal class Program
   {
     private const string DefaultArchiveDirectory =
-      @"..\..\..\..\..\repos\ConsoleAppSearchForPrimeToJson\ConsoleAppSearchForPrimeToJson\bin\Debug\net9.0\archives";
+      @"..\..\..\..\..\ConsoleAppSearchForPrimeToJson\ConsoleAppSearchForPrimeToJson\bin\Debug\net9.0\archives";
 
     private const string DefaultOutputFileName = "triplet_primes_results.txt";
 
